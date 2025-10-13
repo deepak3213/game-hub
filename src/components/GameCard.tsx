@@ -7,7 +7,6 @@ interface Props {
   game: Game;
 }
 export default function GameCard({ game }: Props) {
-  console.log(game);
   return (
     <Card.Root variant="subtle" borderRadius="5px" overflow="hidden">
       <Image src={getCroppedImageUrl(game.background_image)} />
