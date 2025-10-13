@@ -1,19 +1,18 @@
-import { Button, Stack } from "@chakra-ui/react";
+import { Grid, GridItem } from "@chakra-ui/react";
 
 function App() {
   return (
-    <>
-      <h1>Hello world</h1>
-      <Button>Sign up</Button>
-      <Stack>
-        <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt
-          architecto reiciendis dolorum dignissimos neque quas magnam nemo
-          dolorem inventore, soluta nulla ducimus culpa esse placeat, nesciunt
-          rem corrupti voluptatum vero!
-        </p>
-      </Stack>
-    </>
+    <Grid
+      gridTemplateColumns="250px 1fr"
+      minH="100vh"
+      gridTemplateRows="3rem auto"
+    >
+      <GridItem colSpan={2} p={4}>
+        Navbar
+      </GridItem>
+      <GridItem p={4}>Sidebar</GridItem>
+      <GridItem p={4}>Main Games</GridItem>
+    </Grid>
   );
 }
 
