@@ -8,20 +8,11 @@ export default function GameGrid() {
     <GameCardSkeleton key={i} />
   ));
 
-  if (isLoading) {
-    return (
-      <SimpleGrid columns={{ sm: 1, md: 2, lg: 3, xl: 4 }} gap={5}>
-        {skeletons}
-      </SimpleGrid>
-    );
-  }
   return (
     <>
       {error && <Text>{error}</Text>}
       <SimpleGrid columns={{ sm: 1, md: 2, lg: 3, xl: 4 }} gap={5}>
-        {games.map((game) => (
-          <GameCard game={game} />
-        ))}
+        {isLoading ? skeletons : games.map((game) => <GameCard game={game} />)}
       </SimpleGrid>
     </>
   );
