@@ -9,7 +9,7 @@ interface Props {
 export default function GameCard({ game }: Props) {
   console.log(game);
   return (
-    <Card.Root variant="subtle">
+    <Card.Root variant="subtle" borderRadius="5px" overflow="hidden">
       <Image src={getCroppedImageUrl(game.background_image)} />
       <Card.Body>
         <HStack justifyContent="space-between">
