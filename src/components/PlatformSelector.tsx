@@ -1,0 +1,31 @@
+import usePlatforms from "@/hooks/usePlatforms";
+import { Button, Menu, Portal } from "@chakra-ui/react";
+import { BsChevronDown } from "react-icons/bs";
+
+const PlatformSelector = () => {
+  const { data, error } = usePlatforms();
+  if (error) return null;
+  return (
+    <Menu.Root size="md">
+      <Menu.Trigger asChild>
+        <Button variant="outline" size="lg">
+          Platforms
+          <BsChevronDown />
+        </Button>
+      </Menu.Trigger>
+      <Portal>
+        <Menu.Positioner>
+          <Menu.Content minWidth="250px">
+            {data.map((item) => (
+              <Menu.Item key={item.id} value={item.name} fontSize="0.9rem">
+                {item.slug}
+              </Menu.Item>
+            ))}
+          </Menu.Content>
+        </Menu.Positioner>
+      </Portal>
+    </Menu.Root>
+  );
+};
+
+export default PlatformSelector;

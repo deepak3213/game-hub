@@ -24,3 +24,8 @@ export interface Genre {
 export interface GameQuery {
   genre: Genre | null;
 }
+export interface Platform {
+  id: number;
+  name: string;
+  slug: string;
+}

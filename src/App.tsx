@@ -4,6 +4,7 @@ import GameGrid from "./components/GameGrid";
 import Sidebar from "./components/Sidebar";
 import { useState } from "react";
 import type { GameQuery } from "./types";
+import PlatformSelector from "./components/PlatformSelector";
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
@@ -24,6 +25,7 @@ function App() {
         />
       </GridItem>
       <GridItem p={4}>
+        <PlatformSelector />
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
