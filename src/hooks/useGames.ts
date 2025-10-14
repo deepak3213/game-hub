@@ -1,16 +1,22 @@
-import useData from "./useData";
-import type { Game, GameQuery } from "@/types";
+import { useQuery } from "@tanstack/react-query";
+import type { FetchGamesResponse, GameQuery } from "@/types";
+import apiClient from "@/services/api-client";
+
 export default function useGames(gameQuery: GameQuery) {
-  return useData<Game>(
-    "/games",
-    {
-      params: {
-        genres: gameQuery?.genre?.id,
-        platforms: gameQuery?.platform?.id,
-        ordering: gameQuery?.sortOrder,
-        search: gameQuery?.searchText,
-      },
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["games", gameQuery],
+    queryFn: () => {
+      return apiClient
+        .get<FetchGamesResponse>("games", {
+          params: {
+            genres: gameQuery?.genre?.id,
+            platforms: gameQuery?.platform?.id,
+            ordering: gameQuery?.sortOrder,
+            search: gameQuery?.searchText,
+          },
+        })
+        .then((res) => res.data);
     },
-    [gameQuery]
-  );
+  });
+  return { data, isLoading, error };
 }
