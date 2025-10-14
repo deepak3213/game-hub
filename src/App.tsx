@@ -8,7 +8,7 @@ import PlatformSelector from "./components/PlatformSelector";
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
-  console.log(gameQuery);
+
   return (
     <Grid
       gridTemplateColumns="250px 1fr"
@@ -25,7 +25,12 @@ function App() {
         />
       </GridItem>
       <GridItem p={4}>
-        <PlatformSelector />
+        <PlatformSelector
+          selectedPlatform={gameQuery.platform}
+          onSelectPlatform={(platform) =>
+            setGameQuery({ ...gameQuery, platform })
+          }
+        />
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>

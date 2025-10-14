@@ -6,6 +6,7 @@ export default function useGames(gameQuery: GameQuery) {
     {
       params: {
         genres: gameQuery?.genre?.id,
+        platform: gameQuery?.platform?.id,
       },
     },
     [gameQuery]

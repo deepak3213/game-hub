@@ -23,6 +23,7 @@ export interface Genre {
 
 export interface GameQuery {
   genre: Genre | null;
+  platform: Platform | null;
 }
 export interface Platform {
   id: number;
