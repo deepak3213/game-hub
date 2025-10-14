@@ -10,6 +10,7 @@ interface Props {
 
 const PlatformSelector = ({ selectedPlatform, onSelectPlatform }: Props) => {
   const { data, error } = usePlatforms();
+
   if (error) return null;
   return (
     <Menu.Root size="md">

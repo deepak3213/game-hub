@@ -19,12 +19,14 @@ export default function useData<T>(
     () => {
       const controller = new AbortController();
       setIsLoading(true);
+      setError("");
       apiClient
         .get<FetchResponse<T>>(endpoint, {
           signal: controller.signal,
           ...requestConfig,
         })
         .then((res) => {
+          console.log(res.data.results);
           setData(res.data.results);
           setIsLoading(false);
         })

@@ -17,7 +17,9 @@ function App() {
       gridTemplateRows="auto 1fr"
     >
       <GridItem colSpan={2} p={4}>
-        <Navbar />
+        <Navbar
+          onSearch={(searchText) => setGameQuery({ ...gameQuery, searchText })}
+        />
       </GridItem>
       <GridItem p={4}>
         <Sidebar

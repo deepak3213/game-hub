@@ -1,5 +1,5 @@
 import type { Platform } from "@/types";
-import { HStack, Icon, Text } from "@chakra-ui/react";
+import { HStack, Icon } from "@chakra-ui/react";
 import type { IconType } from "react-icons";
 import { BsGlobe } from "react-icons/bs";
 import { FaAndroid, FaApple, FaLinux, FaWindows, FaXbox } from "react-icons/fa";
@@ -21,18 +21,22 @@ const iconMap: { [key: string]: IconType } = {
   ios: MdPhoneIphone,
   web: BsGlobe,
 };
-
 export default function PlatformIconsList({ platforms }: Props) {
   return (
     <HStack marginY={3}>
-      {platforms.map((platform) => (
-        <Icon
-          key={platform.id}
-          as={iconMap[platform.slug]}
-          size="lg"
-          color="gray.500"
-        />
-      ))}
+      {platforms?.map((platform) => {
+        const IconComponent = iconMap[platform.slug];
+        if (!IconComponent) return null; // skip if undefined
+
+        return (
+          <Icon
+            key={platform.id}
+            as={IconComponent}
+            boxSize={5}
+            color="gray.500"
+          />
+        );
+      })}
     </HStack>
   );
 }
