@@ -2,8 +2,12 @@ import { SimpleGrid, Text } from "@chakra-ui/react";
 import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
-export default function GameGrid() {
-  const { data, error, isLoading } = useGames();
+import type { GameQuery } from "@/types";
+interface Props {
+  gameQuery: GameQuery;
+}
+export default function GameGrid({ gameQuery }: Props) {
+  const { data, error, isLoading } = useGames(gameQuery);
   const skeletons = Array.from({ length: 8 }, (_, i) => (
     <GameCardSkeleton key={i} />
   ));

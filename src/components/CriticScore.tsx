@@ -5,9 +5,10 @@ interface Props {
 }
 export default function CriticScore({ score }: Props) {
   const color = score > 75 ? "green" : score > 60 ? "yellow" : " ";
+
   return (
     <Badge fontSize="14px" paddingX="5px" variant="solid" colorPalette={color}>
-      {score}
+      {score || 0}
     </Badge>
   );
 }

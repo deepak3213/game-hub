@@ -1,5 +1,13 @@
 import useData from "./useData";
-import type { Game } from "@/types";
-export default function useGames() {
-  return useData<Game>("/games");
+import type { Game, GameQuery } from "@/types";
+export default function useGames(gameQuery: GameQuery) {
+  return useData<Game>(
+    "/games",
+    {
+      params: {
+        genres: gameQuery?.genre?.id,
+      },
+    },
+    [gameQuery]
+  );
 }

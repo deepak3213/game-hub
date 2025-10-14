@@ -1,5 +1,6 @@
 import useGenres from "@/hooks/useGenres";
 import getCroppedImageUrl from "@/services/image-url";
+import type { Genre } from "@/types";
 import {
   Button,
   Heading,
@@ -9,11 +10,14 @@ import {
   Spinner,
   Text,
 } from "@chakra-ui/react";
-
-export default function Sidebar() {
+interface Props {
+  selectedGenre: Genre | null;
+  onSelectGenre: (genre: Genre) => void;
+}
+export default function Sidebar({ selectedGenre, onSelectGenre }: Props) {
   const { data, isLoading, error } = useGenres();
   if (isLoading) {
-    return <Spinner />;
+    return <Spinner borderWidth="5px" />;
   }
   if (error) {
     return <Text>{error}</Text>;
@@ -27,7 +31,13 @@ export default function Sidebar() {
         {data?.map((genre) => (
           <List.Item key={genre.id} paddingY="5px">
             <HStack>
-              <Button variant="plain" pl="0px">
+              <Button
+                variant="plain"
+                pl="0px"
+                fontSize="1rem"
+                onClick={() => onSelectGenre(genre)}
+                fontWeight={genre.id === selectedGenre?.id ? "bold" : "normal"}
+              >
                 <Image
                   boxSize="32px"
                   borderRadius={8}

@@ -2,8 +2,12 @@ import { Grid, GridItem } from "@chakra-ui/react";
 import Navbar from "./components/Navbar";
 import GameGrid from "./components/GameGrid";
 import Sidebar from "./components/Sidebar";
+import { useState } from "react";
+import type { GameQuery } from "./types";
 
 function App() {
+  const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
+  console.log(gameQuery);
   return (
     <Grid
       gridTemplateColumns="250px 1fr"
@@ -14,10 +18,13 @@ function App() {
         <Navbar />
       </GridItem>
       <GridItem p={4}>
-        <Sidebar />
+        <Sidebar
+          selectedGenre={gameQuery.genre}
+          onSelectGenre={(genre) => setGameQuery({ ...gameQuery, genre })}
+        />
       </GridItem>
       <GridItem p={4}>
-        <GameGrid />
+        <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
   );
