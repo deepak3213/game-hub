@@ -10,9 +10,10 @@ export interface Game {
   parent_platforms: { platform: Platform }[];
   metacritic: number;
 }
-export interface FetchGamesResponse {
+
+export interface FetchResponse<T> {
   count: number;
-  results: Game[];
+  results: T[];
 }
 
 export interface Genre {

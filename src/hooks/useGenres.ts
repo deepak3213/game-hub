@@ -1,17 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 
-import apiClient from "@/services/api-client";
+import APIClient from "@/services/api-client";
 import type { Genre } from "@/types";
-import type { FetchResponse } from "./useData";
-
+const apiClient = new APIClient<Genre>("/genres");
 export default function useGenres() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["genres"],
-    queryFn: () => {
-      return apiClient
-        .get<FetchResponse<Genre>>("/genres")
-        .then((res) => res.data);
-    },
+    queryFn: () => apiClient.getAll(),
   });
   return { data, isLoading, error };
 }

@@ -1,15 +1,11 @@
 import type { Platform } from "@/types";
-import type { FetchResponse } from "./useData";
 import { useQuery } from "@tanstack/react-query";
-import apiClient from "@/services/api-client";
-
+import APIClient from "@/services/api-client";
+const apiClient = new APIClient<Platform>("/platforms/lists/parents");
 export default function usePlatforms() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["platforms"],
-    queryFn: () =>
-      apiClient
-        .get<FetchResponse<Platform>>("platforms/lists/parents")
-        .then((res) => res.data),
+    queryFn: () => apiClient.getAll(),
   });
   return { data, isLoading, error };
 }
