@@ -1,21 +1,30 @@
-import { Input, InputGroup } from "@chakra-ui/react";
+import { Input, InputGroup, Box } from "@chakra-ui/react";
 import { useRef } from "react";
 import { BsSearch } from "react-icons/bs";
 
 interface Props {
   onSearch: (searchText: string) => void;
 }
+
 export default function SearchInput({ onSearch }: Props) {
   const ref = useRef<HTMLInputElement>(null);
 
   return (
-    <form
+    <Box
+      as="form"
       onSubmit={(e) => {
         e.preventDefault();
         if (ref.current) onSearch(ref.current.value);
       }}
+      w="100%"
+      display="flex"
+      justifyContent="center"
     >
-      <InputGroup startElement={<BsSearch />} minWidth="400px">
+      <InputGroup
+        startElement={<BsSearch />}
+        w="100%" // responsive width
+        maxW="900px" // never overflow
+      >
         <Input
           ref={ref}
           placeholder="Search Games..."
@@ -23,6 +32,6 @@ export default function SearchInput({ onSearch }: Props) {
           borderRadius="2xl"
         />
       </InputGroup>
-    </form>
+    </Box>
   );
 }
