@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { GameQuery } from "./types";
 import PlatformSelector from "./components/PlatformSelector";
 import SortSelector from "./components/SortSelector";
+import GameHeading from "./components/GameHeading";
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
@@ -28,6 +29,7 @@ function App() {
         />
       </GridItem>
       <GridItem p={4}>
+        <GameHeading gameQuery={gameQuery} />
         <HStack>
           <PlatformSelector
             selectedPlatform={gameQuery.platform}
@@ -42,6 +44,7 @@ function App() {
             }
           />
         </HStack>
+
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
