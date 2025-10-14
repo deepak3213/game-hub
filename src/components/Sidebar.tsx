@@ -20,7 +20,7 @@ export default function Sidebar({ selectedGenre, onSelectGenre }: Props) {
     return <Spinner borderWidth="5px" />;
   }
   if (error) {
-    return <Text>{error}</Text>;
+    return <Text>{error.message}</Text>;
   }
   return (
     <>
@@ -28,7 +28,7 @@ export default function Sidebar({ selectedGenre, onSelectGenre }: Props) {
         Genres
       </Heading>
       <List.Root variant="plain">
-        {data?.map((genre) => (
+        {data?.results.map((genre) => (
           <List.Item key={genre.id} paddingY="5px">
             <HStack>
               <Button
